@@ -22,3 +22,5 @@ class Exercises(Base):
     name: Mapped[str] = mapped_column(String(100)) #name of the exercise
     muscle_group_id: Mapped[int] = mapped_column(ForeignKey("muscle_groups.id")) #foreign key column. must point to a row in the muscle_groups table. used to create a relationship between the two tables.
     muscle_group: Mapped["MuscleGroup"] = relationship(back_populates="exercises") #relationship to the MuscleGroup table. back_populates is used to create a bidirectional relationship between the two tables. so that when you query an exercise, you can also get the muscle group that it belongs to.
+
+    #the other three tables (workouts, workout_exercises, and scheduled_workouts) will be added later. keeping the project small for now. will add more features later.
